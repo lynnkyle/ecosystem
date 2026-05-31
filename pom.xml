@@ -36,6 +36,7 @@
         <java.version>21</java.version>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <revision>1.0.0</revision>
         <spring-boot-dependencies.version>3.5.9</spring-boot-dependencies.version>
         <spring-cloud-dependencies.version>2025.0.0</spring-cloud-dependencies.version>
         <spring-cloud-alibaba-dependencies.version>2023.0.3.3</spring-cloud-alibaba-dependencies.version>
@@ -46,6 +47,23 @@
     </properties>
     <dependencyManagement>
         <dependencies>
+            <!-- 自定义依赖 -->
+            <dependency>
+                <groupId>io.github.linzy</groupId>
+                <artifactId>ecosystem-core</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.linzy</groupId>
+                <artifactId>ecosystem-starter</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.linzy</groupId>
+                <artifactId>ecosystem-starter-mybatisplus</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <!-- 第三方依赖 -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>

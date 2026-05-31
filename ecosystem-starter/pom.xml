@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.linzy</groupId>
     <artifactId>ecosystem-starter</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0.0</version>
     <name>ecosystem-starter</name>
     <description>ecosystem-starter</description>
     <licenses>
@@ -19,6 +19,12 @@
         <version>1.0.0</version>
     </parent>
     <dependencies>
+        <!-- 自定义装配 -->
+        <dependency>
+            <groupId>io.github.linzy</groupId>
+            <artifactId>ecosystem-core</artifactId>
+        </dependency>
+        <!-- 第三方公共装配 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>

@@ -29,39 +29,65 @@
     </scm>
     <modules>
         <module>ecosystem-core</module>
-        <module>ecosystem-starter</module>
+        <module>ecosystem-sso-starter</module>
         <module>ecosystem-starter-mybatisplus</module>
     </modules>
     <properties>
         <java.version>21</java.version>
-        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <revision>1.0.0</revision>
-        <spring-boot-dependencies.version>3.5.9</spring-boot-dependencies.version>
-        <spring-cloud-dependencies.version>2025.0.0</spring-cloud-dependencies.version>
-        <spring-cloud-alibaba-dependencies.version>2023.0.3.3</spring-cloud-alibaba-dependencies.version>
-        <mybatis-plus-starter.version>3.5.12</mybatis-plus-starter.version>
-        <swagger-annotations.version>2.2.41</swagger-annotations.version>
-        <knife4j-openapi3.version>4.4.0</knife4j-openapi3.version>
-        <maven-compile-plugin.version>3.14.0</maven-compile-plugin.version>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
+    <profiles>
+        <profile>
+            <id>dev</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <version>1.0.0</version>
+                <spring-boot-dependencies.version>3.5.9</spring-boot-dependencies.version>
+                <spring-cloud-dependencies.version>2025.0.0</spring-cloud-dependencies.version>
+                <spring-cloud-alibaba-dependencies.version>2023.0.3.3</spring-cloud-alibaba-dependencies.version>
+                <mybatis-plus-starter.version>3.5.12</mybatis-plus-starter.version>
+                <swagger-annotations.version>2.2.41</swagger-annotations.version>
+                <knife4j-openapi3.version>4.4.0</knife4j-openapi3.version>
+                <httpclient.version>4.5.14</httpclient.version>
+                <lombok.version>1.18.42</lombok.version>
+                <maven-compile-plugin.version>3.14.0</maven-compile-plugin.version>
+            </properties>
+        </profile>
+        <profile>
+            <id>pro</id>
+            <properties>
+                <version>1.0.0</version>
+                <spring-boot-dependencies.version>3.5.9</spring-boot-dependencies.version>
+                <spring-cloud-dependencies.version>2025.0.0</spring-cloud-dependencies.version>
+                <spring-cloud-alibaba-dependencies.version>2023.0.3.3</spring-cloud-alibaba-dependencies.version>
+                <mybatis-plus-starter.version>3.5.12</mybatis-plus-starter.version>
+                <swagger-annotations.version>2.2.41</swagger-annotations.version>
+                <knife4j-openapi3.version>4.4.0</knife4j-openapi3.version>
+                <httpclient.version>4.5.14</httpclient.version>
+                <maven-compile-plugin.version>3.14.0</maven-compile-plugin.version>
+            </properties>
+        </profile>
+    </profiles>
     <dependencyManagement>
         <dependencies>
             <!-- 自定义依赖 -->
             <dependency>
                 <groupId>io.github.linzy</groupId>
                 <artifactId>ecosystem-core</artifactId>
-                <version>${revision}</version>
+                <version>${version}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.linzy</groupId>
-                <artifactId>ecosystem-starter</artifactId>
-                <version>${revision}</version>
+                <artifactId>ecosystem-sso-starter-base</artifactId>
+                <version>${version}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.linzy</groupId>
                 <artifactId>ecosystem-starter-mybatisplus</artifactId>
-                <version>${revision}</version>
+                <version>${version}</version>
             </dependency>
             <!-- 第三方依赖 -->
             <dependency>
@@ -105,6 +131,22 @@
                 <artifactId>mybatis-plus-jsqlparser</artifactId>
                 <version>${mybatis-plus-starter.version}</version>
             </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents</groupId>
+                <artifactId>httpclient</artifactId>
+                <version>${httpclient.version}</version>
+            </dependency>
+            <!--            日志框架            -->
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-classic</artifactId>
+                <version>1.5.16</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
     <build>
@@ -116,22 +158,10 @@
                     <configuration>
                         <source>${java.version}</source>
                         <target>${java.version}</target>
+                        <encoding>${project.build.sourceEncoding}</encoding>
                     </configuration>
                 </plugin>
             </plugins>
         </pluginManagement>
     </build>
-    <profiles>
-        <profile>
-            <id>release</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <artifactId>maven-compiler-plugin</artifactId>
-                        <version>${maven-compile-plugin.version}</version>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
 </project>

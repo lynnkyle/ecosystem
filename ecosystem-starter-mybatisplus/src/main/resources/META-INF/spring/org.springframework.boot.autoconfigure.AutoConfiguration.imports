@@ -1,1 +1,1 @@
-com.linzy.mybatisplus.MybatisPlusAutoConfiguration
+io.github.linzy.mybatisplus.config.MybatisPlusAutoConfiguration

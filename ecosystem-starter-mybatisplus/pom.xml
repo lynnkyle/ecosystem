@@ -7,22 +7,15 @@
     <version>1.0.0</version>
     <name>${project.artifactId}</name>
     <description>ecosystem-starter-mybatisplus</description>
-    <licenses>
-        <license>
-            <name>The Apache Software License, Version 2.0</name>
-            <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
-        </license>
-    </licenses>
     <parent>
         <groupId>io.github.linzy</groupId>
         <artifactId>ecosystem</artifactId>
         <version>1.0.0</version>
     </parent>
     <dependencies>
-        <!-- EcoSystem公共装配能力 -->
         <dependency>
             <groupId>io.github.linzy</groupId>
-            <artifactId>ecosystem-starter</artifactId>
+            <artifactId>ecosystem-core</artifactId>
         </dependency>
         <!-- Mybatis-Plus -->
         <dependency>
@@ -37,6 +30,11 @@
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
+        </dependency>
+        <!-- Swagger annotations -->
+        <dependency>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-annotations-jakarta</artifactId>
         </dependency>
     </dependencies>
 </project>
